@@ -349,7 +349,7 @@ public final class Response {
      * @param closeAfter <code>true</code> to call {@link #addAfter(Runnable)} with {@link InputStream#close()},
      *                   <code>false</code> otherwise. This should usually be set to <code>true</code> as it is not
      *                   guaranteed that {@link #getBodyOutputStreamApplier()} will be called. Only set to
-     *                   <code>false</code> if the caller will handle closing the given {@link InputStream}
+     *                   <code>false</code> if the caller will handle closing the given {@link InputStream}.
      */
     public void setBodyInputStream(final @Nullable InputStream bodyInputStream, final boolean closeAfter) {
         if (bodyInputStream == null) {
