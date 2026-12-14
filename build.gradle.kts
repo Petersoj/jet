@@ -53,8 +53,7 @@ jreleaser {
     }
 }
 
-subprojects.forEach { subproject ->
-    tasks.jreleaserFullRelease.configure {
-        dependsOn(subproject.tasks.matching { it.name == "build" || it.name == "publish" })
-    }
+tasks.jreleaserFullRelease {
+    dependsOn(subprojects.map { it.tasks.matching { task -> task.name in setOf("build", "publish") } })
+    dependsOn(tasks.build)
 }

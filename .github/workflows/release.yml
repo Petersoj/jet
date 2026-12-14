@@ -18,7 +18,7 @@ jobs:
           cache: gradle
           cache-dependency-path: gradle/wrapper/gradle-wrapper.properties
       - name: Gradle Full Release
-        run: ./gradlew clean publishPlugins jreleaserFullRelease --no-daemon --no-configuration-cache
+        run: ./gradlew clean build publishPlugins jreleaserFullRelease --no-daemon
         env:
           GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
           GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
