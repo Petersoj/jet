@@ -11,7 +11,7 @@ dependencies {
 
     api("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
 
-    val jettyVersion = "12.1.15"
+    val jettyVersion = "12.1.16"
     implementation("org.eclipse.jetty:jetty-server:${jettyVersion}")
     implementation("org.eclipse.jetty:jetty-alpn-java-server:${jettyVersion}")
     implementation("org.eclipse.jetty.http2:jetty-http2-server:${jettyVersion}")

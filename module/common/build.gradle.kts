@@ -5,7 +5,7 @@ plugins {
 description = "The common module for various Jet modules."
 
 dependencies {
-    implementation("org.eclipse.jetty:jetty-http:12.1.15")
+    implementation("org.eclipse.jetty:jetty-http:12.1.16")
 
     setOf("brotli4j",
             "native-linux-x86_64", "native-linux-aarch64",
@@ -16,5 +16,5 @@ dependencies {
     setOf("linux_amd64", "linux_aarch64",
             "darwin_x86_64", "darwin_aarch64",
             "win_amd64", "win_aarch64")
-            .forEach { implementation("com.github.luben:zstd-jni:1.5.7-26:${it}") }
+            .forEach { implementation("com.github.luben:zstd-jni:1.6.0-2:${it}") }
 }
