@@ -1,11 +1,12 @@
 # Sourced from: https://github.com/patrickmccallum/mimetype-io/pull/68
-#
 # Changes:
-# - Removed: `gcode`
+# - Removed `gcode`
 # - Removed file extensions crossovers from: `image/heic`, `image/heic-sequence`, `image/heif`, `image/heif-sequence`
 # - This file is sorted alphabetically, except that all `application` types have been moved to the bottom of this file
 #   and certain MIME types that share a file extension with another MIME type have been moved to the top of this file to
 #   act as a higher preference when mapping a file extension to its MIME type.
+# - Added: `application/protobuf`, `application/grpc`, `application/brotli`
+# - Added `zstd` extension to existing `application/zstd`
 
 application/xml	xml xpdl xsl
 application/xhtml+xml	xht xhtml
@@ -14,6 +15,10 @@ application/yaml	yaml yml
 application/zip	zip
 application/octet-stream	a bin bpk deploy dist distz dmg dms dump elc lha lrf lzh o obj pkg so
 application/mathml+xml	mathml mml
+application/protobuf	proto protobuf
+application/grpc	grpc
+application/zstd	zst zstd
+application/brotli	br brotli
 text/plain	conf def diff in ksh list log pl text txt
 text/html	htm html
 text/javascript	js
@@ -1600,4 +1605,3 @@ application/yang	yang
 application/yang-sid+json	sid
 application/yin+xml	yin
 application/zip-compressed	zip
-application/zstd	zst

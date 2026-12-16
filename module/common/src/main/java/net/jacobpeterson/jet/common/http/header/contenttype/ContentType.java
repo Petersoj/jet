@@ -355,6 +355,18 @@ public final class ContentType {
     public static final ContentType APPLICATION_ZIP = create(APPLICATION_TYPE_STRING,
             APPLICATION_ZIP_SUBTYPE_STRING);
 
+    public static final String APPLICATION_PROTOBUF_SUBTYPE_STRING = "protobuf";
+    public static final String APPLICATION_PROTOBUF_STRING = APPLICATION_TYPE_STRING + TYPE_DELIMITER +
+            APPLICATION_PROTOBUF_SUBTYPE_STRING;
+    public static final ContentType APPLICATION_PROTOBUF = create(APPLICATION_TYPE_STRING,
+            APPLICATION_PROTOBUF_SUBTYPE_STRING);
+
+    public static final String APPLICATION_GRPC_SUBTYPE_STRING = "grpc";
+    public static final String APPLICATION_GRPC_STRING = APPLICATION_TYPE_STRING + TYPE_DELIMITER +
+            APPLICATION_GRPC_SUBTYPE_STRING;
+    public static final ContentType APPLICATION_GRPC = create(APPLICATION_TYPE_STRING,
+            APPLICATION_GRPC_SUBTYPE_STRING);
+
     // END application types
 
     // BEGIN font types
