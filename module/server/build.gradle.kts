@@ -4,23 +4,20 @@ plugins {
 
 description = "A simple, lightweight, modern, turnkey, Java web server library."
 
-val caffeineVersion = "3.3.1"
-
 dependencies {
     api(project(":module:common"))
 
-    api("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
+    api(libs.caffeine)
 
-    val jettyVersion = "12.1.16"
-    implementation("org.eclipse.jetty:jetty-server:${jettyVersion}")
-    implementation("org.eclipse.jetty:jetty-alpn-java-server:${jettyVersion}")
-    implementation("org.eclipse.jetty.http2:jetty-http2-server:${jettyVersion}")
-    implementation("org.eclipse.jetty.websocket:jetty-websocket-jetty-server:${jettyVersion}")
+    implementation(libs.jetty.server)
+    implementation(libs.jetty.server.alpn)
+    implementation(libs.jetty.server.http2)
+    implementation(libs.jetty.server.websocket)
 }
 
 tasks.withType(Javadoc::class).configureEach {
     options {
         (this as StandardJavadocDocletOptions).links(
-                "https://javadoc.io/doc/com.github.ben-manes.caffeine/caffeine/$caffeineVersion")
+                "https://javadoc.io/doc/com.github.ben-manes.caffeine/caffeine/${libs.caffeine.get().version}")
     }
 }

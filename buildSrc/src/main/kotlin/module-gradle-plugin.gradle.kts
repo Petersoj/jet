@@ -11,9 +11,12 @@ plugins {
     id("org.gradle.plugin-compatibility")
 }
 
+val libs = extensions.getByType(VersionCatalogsExtension::class).named("libs")
+
 // Gradle Test Kit already provides an SLF4J binding
 configurations.testRuntimeOnly {
-    exclude("ch.qos.logback", "logback-classic")
+    val logback = libs.findLibrary("logback").get().get()
+    exclude(logback.group, logback.name)
 }
 
 signing {

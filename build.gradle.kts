@@ -4,7 +4,8 @@ import org.jreleaser.model.Active.NEVER
 plugins {
     java
     `jacoco-report-aggregation`
-    id("org.jreleaser")
+    id(libs.plugins.jreleaser.get().pluginId)
+    alias(libs.plugins.versionCatalogUpdate)
 }
 
 group = PROJECT_GROUP

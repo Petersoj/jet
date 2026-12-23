@@ -1,16 +1,19 @@
 import net.ltgt.gradle.errorprone.CheckSeverity.WARN
 import net.ltgt.gradle.errorprone.errorprone
 import org.gradle.api.JavaVersion.VERSION_25
-import org.gradle.api.tasks.testing.logging.TestLogEvent
+import org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED
+import org.gradle.api.tasks.testing.logging.TestLogEvent.PASSED
+import org.gradle.api.tasks.testing.logging.TestLogEvent.SKIPPED
 
 plugins {
     `java-library`
     id("io.freefair.lombok")
     id("net.ltgt.errorprone")
     jacoco
-    id("com.github.ben-manes.versions")
     `maven-publish`
 }
+
+val libs = extensions.getByType(VersionCatalogsExtension::class).named("libs")
 
 group = PROJECT_GROUP
 version = PROJECT_VERSION
@@ -26,23 +29,21 @@ repositories {
     mavenCentral()
 }
 
-val guavaVersion = "33.8.0-jre"
-
 dependencies {
-    api("org.jspecify:jspecify:1.0.1")
-    api("com.google.guava:guava:$guavaVersion")
+    api(libs.findLibrary("jspecify").get())
+    api(libs.findLibrary("guava").get())
 
-    implementation("org.slf4j:slf4j-api:2.0.20")
+    implementation(libs.findLibrary("slf4j").get())
 
-    errorprone("com.google.errorprone:error_prone_core:2.53.0")
-    errorprone("com.uber.nullaway:nullaway:0.14.4")
-    errorprone("net.jacobpeterson:final-coat:1.3.0")
+    errorprone(libs.findLibrary("errorProne").get())
+    errorprone(libs.findLibrary("nullaway").get())
+    errorprone(libs.findLibrary("finalCoat").get())
 
-    testImplementation(platform("org.junit:junit-bom:6.1.3"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(platform(libs.findLibrary("junit.bom").get()))
+    testImplementation(libs.findLibrary("junit.jupiter").get())
+    testRuntimeOnly(libs.findLibrary("junit.platform").get())
 
-    testRuntimeOnly("ch.qos.logback:logback-classic:1.6.8")
+    testRuntimeOnly(libs.findLibrary("logback").get())
 }
 
 tasks.withType(JavaCompile::class).configureEach {
@@ -79,7 +80,7 @@ tasks.withType(Test::class).configureEach {
     systemProperty("junit.jupiter.tempdir.cleanup.mode.default", "ON_SUCCESS")
     systemProperty("java.io.tmpdir", temporaryDir.path)
     testLogging {
-        events(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)
+        events(PASSED, SKIPPED, FAILED)
         showStandardStreams = true
     }
     finalizedBy(tasks.jacocoTestReport)
@@ -95,7 +96,7 @@ tasks.withType(Javadoc::class).configureEach {
         (this as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:none", true)
         links("https://docs.oracle.com/en/java/javase/${java.targetCompatibility.majorVersion}/docs/api/",
                 "https://jspecify.dev/docs/api/",
-                "https://guava.dev/releases/$guavaVersion/api/docs/",
+                "https://guava.dev/releases/${libs.findLibrary("guava").get().get().version}/api/docs/",
                 "https://errorprone.info/api/latest/")
     }
     project.configurations
