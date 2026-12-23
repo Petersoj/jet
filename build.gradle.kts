@@ -16,11 +16,11 @@ repositories {
 }
 
 dependencies {
-    jacocoAggregation(project(":module:common"))
-    jacocoAggregation(project(":module:client"))
-    jacocoAggregation(project(":module:server"))
-    jacocoAggregation(project(":module:openapi-annotations"))
-    jacocoAggregation(project(":module:openapi-annotations-plugin"))
+    jacocoAggregation(projects.module.common)
+    jacocoAggregation(projects.module.client)
+    jacocoAggregation(projects.module.server)
+    jacocoAggregation(projects.module.openapiAnnotations)
+    jacocoAggregation(projects.module.openapiAnnotationsPlugin)
 }
 
 tasks.withType(Test::class).configureEach {

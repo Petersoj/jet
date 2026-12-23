@@ -9,7 +9,7 @@ description = "A code-first OpenAPI specification annotations processor Gradle p
 val jsonSchemaGeneratorVersion = "5.0.0"
 
 dependencies {
-    api(project(":module:openapi-annotations"))
+    api(projects.module.openapiAnnotations)
 
     implementation(libs.gson)
 

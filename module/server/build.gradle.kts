@@ -5,7 +5,7 @@ plugins {
 description = "A simple, lightweight, modern, turnkey, Java web server library."
 
 dependencies {
-    api(project(":module:common"))
+    api(projects.module.common)
 
     api(libs.caffeine)
 
