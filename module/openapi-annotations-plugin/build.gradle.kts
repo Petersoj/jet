@@ -34,7 +34,7 @@ gradlePlugin {
     vcsUrl = website.map { "$it.git" }
     val implementationClassName = "JetOpenApiAnnotationsPlugin"
     plugins.create(implementationClassName) {
-        val pluginPackage = "$PROJECT_GROUP.openapiannotationsplugin"
+        val pluginPackage = project.packageName()
         id = pluginPackage
         implementationClass = "$pluginPackage.$implementationClassName"
         displayName = "Jet OpenAPI Annotations Plugin"
