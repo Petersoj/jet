@@ -73,8 +73,13 @@ Jet is a wrapper around the excellent [Jetty](https://jetty.org) web client and 
 the battle-tested low-level protocol handling, while Jet focuses on providing a modern and consistent interface with
 superb documentation and an amazing developer experience.
 
-Jet offers five modules: [Common](#common), [Server](#server), [OpenAPI Annotations](#openapi-annotations),
-[OpenAPI Annotations Plugin](#openapi-annotations-plugin), and [Client](#client).
+Jet offers five modules:
+
+- [Common](#common)
+- [Server](#server)
+- [OpenAPI Annotations](#openapi-annotations)
+- [OpenAPI Annotations Plugin](#openapi-annotations-plugin)
+- [Client](#client)
 
 Some awesome things about Jet:
 
@@ -654,7 +659,7 @@ public class Server {
 
         @SchemaName("Account")
         public static final class AccountHandlers {
-            
+
             public static final String TAG_NAME = "account";
 
             public AccountHandlers(final ImmutableSimpleRouter.Builder router) {
@@ -890,7 +895,7 @@ The Client module is a WIP and will be released soon! See issue [#5](https://git
 100% of this codebase was written by a human. 100% of this guide was written by a human. No AI slop is allowed here. I
 care deeply about good engineering and excellent code quality. AI does not. So, do I use AI? Of course! But it will stay
 inside my web browser as a chatbot where I'll ask it questions about specific problems, like a glorified StackOverflow.
-I remain in the driver's seat. It's not in my IDE where an AI autocomplete is constantly suggesting average buggy code, 
+I remain in the driver's seat. It's not in my IDE where an AI autocomplete is constantly suggesting average buggy code,
 and certainly not where AI agents are mangling the codebase. Yes, AI autocompleted code can be reviewed, but I find
 myself accepting lower quality code instead of critically thinking through each line and typing it myself, which almost
 always yields higher quality code, but takes longer. LLMs fundamentally output the mean. I'm not saying that my code is
@@ -911,7 +916,7 @@ result of my work as a full-stack software engineer, almost always using a Java 
 
 - Javalin - awesome library, but requires Kotlin dependency and lacks header models and exhaustive KDocs
 
-- Spring - enterprise-grade, but bloated, uses lots of runtime annotation magic, and enforces an opinionated codebase 
+- Spring - enterprise-grade, but bloated, uses lots of runtime annotation magic, and enforces an opinionated codebase
   structure
 
 - Vert.x Web - reactive programming is no longer necessary with the advent of Virtual Threads
