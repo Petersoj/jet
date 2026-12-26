@@ -10,12 +10,9 @@ val jsonSchemaGeneratorVersion = "5.0.0"
 
 dependencies {
     api(projects.module.openapiAnnotations)
-
     implementation(libs.gson)
-
     api(libs.jsonschema.generator)
     api(libs.jsonschema.jackson)
-
     implementation(libs.jsonschema.validator)
 }
 

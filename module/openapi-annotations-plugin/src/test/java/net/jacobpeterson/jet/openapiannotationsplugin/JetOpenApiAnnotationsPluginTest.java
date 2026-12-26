@@ -140,8 +140,7 @@ public final class JetOpenApiAnnotationsPluginTest {
         } catch (final IOException ioException) {
             throw new UncheckedIOException(ioException);
         }
-        final var gradleRunner = GradleRunner.create()
-                .withPluginClasspath();
+        final var gradleRunner = GradleRunner.create().withPluginClasspath();
         return gradleRunner.withEnvironment(Map.of("plugin-classpath", gradleRunner.getPluginClasspath().stream()
                         .map(File::toString)
                         .collect(joining("\n"))))

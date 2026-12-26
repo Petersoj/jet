@@ -32,17 +32,13 @@ repositories {
 dependencies {
     api(libs.findLibrary("jspecify").get())
     api(libs.findLibrary("guava").get())
-
     implementation(libs.findLibrary("slf4j").get())
-
     errorprone(libs.findLibrary("errorProne").get())
     errorprone(libs.findLibrary("nullaway").get())
     errorprone(libs.findLibrary("finalCoat").get())
-
     testImplementation(platform(libs.findLibrary("junit.bom").get()))
     testImplementation(libs.findLibrary("junit.jupiter").get())
     testRuntimeOnly(libs.findLibrary("junit.platform").get())
-
     testRuntimeOnly(libs.findLibrary("logback").get())
 }
 
@@ -52,7 +48,6 @@ tasks.withType(JavaCompile::class).configureEach {
         allSuggestionsAsWarnings = true
         disableWarningsInGeneratedCode = true
         excludedPaths = ".*/build/.*"
-
         disable("MissingSummary")
         disable("NullableOptional")
         check("Varifier", WARN)
@@ -65,12 +60,10 @@ tasks.withType(JavaCompile::class).configureEach {
         check("FieldMissingNullable", WARN)
         check("ParameterMissingNullable", WARN)
         check("ReturnMissingNullable", WARN)
-
         check("NullAway", WARN)
         option("NullAway:OnlyNullMarked", true)
         option("NullAway:JSpecifyMode", true)
         check("RequireExplicitNullMarking", WARN)
-
         check("FinalCoat", WARN)
     }
 }

@@ -31,9 +31,7 @@ tasks.withType(Sign::class).configureEach {
     val predicate = provider {
         tasks.none { it is PublishToMavenLocal } && tasks.any { it is PublishToMavenRepository }
     }
-    onlyIf {
-        predicate.get()
-    }
+    onlyIf { predicate.get() }
 }
 
 // The `com.gradle.plugin-publish` plugin creates `MavenRepository` publications that should not be published to
@@ -44,11 +42,7 @@ tasks.withType(PublishToMavenRepository::class).configureEach {
         publication == publishing.publications[JRELEASER_MAVEN_NAME] &&
                 repository == publishing.repositories[JRELEASER_MAVEN_NAME]
     }
-    onlyIf {
-        predicate.get()
-    }
+    onlyIf { predicate.get() }
 }
 
-tasks.publishPlugins.configure {
-    dependsOn(tasks.build)
-}
+tasks.publishPlugins.configure { dependsOn(tasks.build) }

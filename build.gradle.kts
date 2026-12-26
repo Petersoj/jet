@@ -4,7 +4,7 @@ import org.jreleaser.model.Active.NEVER
 plugins {
     java
     `jacoco-report-aggregation`
-    id(libs.plugins.jreleaser.get().pluginId)
+    id(libs.plugins.jreleaser.get().pluginId) // Cannot use `alias()` due to usage as convention plugin dependency
     alias(libs.plugins.versionCatalogUpdate)
 }
 

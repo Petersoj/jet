@@ -6,9 +6,7 @@ description = "A simple, lightweight, modern, turnkey, Java web server library."
 
 dependencies {
     api(projects.module.common)
-
     api(libs.caffeine)
-
     implementation(libs.jetty.server)
     implementation(libs.jetty.server.alpn)
     implementation(libs.jetty.server.http2)
