@@ -11,6 +11,7 @@ import net.jacobpeterson.jet.common.http.header.acceptencoding.AcceptEncoding;
 import net.jacobpeterson.jet.common.http.header.authorization.BasicAuthentication;
 import net.jacobpeterson.jet.common.http.header.cachecontrol.request.RequestCacheControl;
 import net.jacobpeterson.jet.common.http.header.contentdisposition.ContentDisposition;
+import net.jacobpeterson.jet.common.http.header.contentencoding.ContentEncoding;
 import net.jacobpeterson.jet.common.http.header.contenttype.ContentType;
 import net.jacobpeterson.jet.common.http.header.cookie.Cookie;
 import net.jacobpeterson.jet.common.http.header.etag.ETag;
@@ -62,6 +63,7 @@ import static net.jacobpeterson.jet.common.http.header.Header.ACCEPT;
 import static net.jacobpeterson.jet.common.http.header.Header.ACCEPT_ENCODING;
 import static net.jacobpeterson.jet.common.http.header.Header.AUTHORIZATION;
 import static net.jacobpeterson.jet.common.http.header.Header.CACHE_CONTROL;
+import static net.jacobpeterson.jet.common.http.header.Header.CONTENT_ENCODING;
 import static net.jacobpeterson.jet.common.http.header.Header.CONTENT_TYPE;
 import static net.jacobpeterson.jet.common.http.header.Header.COOKIE;
 import static net.jacobpeterson.jet.common.http.header.Header.IF_MATCH;
@@ -104,6 +106,7 @@ public final class Request {
     private @LazyInit @Nullable Optional<Accept> accept;
     private @LazyInit @Nullable Optional<AcceptEncoding> acceptEncoding;
     private @LazyInit @Nullable Optional<ContentType> contentType;
+    private @LazyInit @Nullable Optional<ContentEncoding> contentEncoding;
     private @LazyInit @Nullable ImmutableList<Range> ranges;
     private @LazyInit @Nullable Optional<ETag> ifMatch;
     private @LazyInit @Nullable Optional<ETag> ifNoneMatch;
@@ -326,6 +329,24 @@ public final class Request {
         }
         final var charset = contentType.getCharset();
         return charset != null ? charset : UTF_8;
+    }
+
+    /**
+     * @return internally-cached {@link #getHeaders()} {@link ImmutableHeaders#getFirst(String)}
+     * {@link Header#CONTENT_ENCODING} {@link ContentEncoding#parse(String)}
+     */
+    public @Nullable ContentEncoding getContentEncoding() throws StatusException {
+        if (contentEncoding == null) {
+            final var contentEncoding = getHeaders().getFirst(CONTENT_ENCODING.toString());
+            try {
+                this.contentEncoding = Optional.ofNullable(contentEncoding == null ? null :
+                        ContentEncoding.parse(contentEncoding));
+            } catch (final Exception exception) {
+                throw new StatusException(BAD_REQUEST_400, "Failed to parse `%s` header".formatted(CONTENT_ENCODING),
+                        exception);
+            }
+        }
+        return contentEncoding.orElse(null);
     }
 
     /**
