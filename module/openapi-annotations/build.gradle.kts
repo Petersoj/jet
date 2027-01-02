@@ -1,5 +1,5 @@
 plugins {
-    id("module-common")
+    `module-common`
 }
 
 description = "A code-first OpenAPI specification annotations library."

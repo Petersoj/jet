@@ -1,5 +1,5 @@
 plugins {
-    id("module-common")
+    `module-common`
 }
 
 description = "A simple, lightweight, modern, turnkey, Java web server library."

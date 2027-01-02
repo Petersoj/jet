@@ -4,7 +4,7 @@ import org.jreleaser.model.Active.NEVER
 plugins {
     java
     `jacoco-report-aggregation`
-    id(libs.plugins.jreleaser.get().pluginId) // Cannot use `alias()` due to usage as convention plugin dependency
+    alias(libs.plugins.jreleaser)
     alias(libs.plugins.versionCatalogUpdate)
 }
 
@@ -55,6 +55,7 @@ jreleaser {
 }
 
 tasks.jreleaserFullRelease {
-    dependsOn(subprojects.map { it.tasks.matching { task -> task.name in setOf("build", "publish") } })
+    val subprojectTaskDependencies = setOf("build", "publish")
+    dependsOn(subprojects.map { it.tasks.matching { task -> task.name in subprojectTaskDependencies } })
     dependsOn(tasks.build)
 }

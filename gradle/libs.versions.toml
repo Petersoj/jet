@@ -1,11 +1,11 @@
 [plugins]
 errorProne = "net.ltgt.errorprone:5.2.0"
-gradlePluginCompatibility = "org.gradle.plugin-compatibility:1.1.0"
-gradlePluginPublish = "com.gradle.plugin-publish:2.2.1"
-gradleTestKitJacoco = "io.github.gmazzo.gradle.testkit.jacoco:1.1.2"
-jreleaser = "org.jreleaser:1.27.0"
+gradlePlugin-compatibility = "org.gradle.plugin-compatibility:1.1.0"
+gradlePlugin-publish = "com.gradle.plugin-publish:2.2.1"
+gradlePlugin-testKitJacoco = "io.github.gmazzo.gradle.testkit.jacoco:1.1.2"
+jreleaser = "org.jreleaser:1.28.0"
 lombok = "io.freefair.lombok:9.8.3"
-versionCatalogUpdate = "nl.littlerobots.version-catalog-update:1.1.2"
+versionCatalogUpdate = "nl.littlerobots.version-catalog-update:1.1.3"
 
 [libraries]
 brotli4j = "com.aayushatharva.brotli4j:brotli4j:1.24.0"

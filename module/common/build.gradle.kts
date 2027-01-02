@@ -1,5 +1,5 @@
 plugins {
-    id("module-common")
+    `module-common`
 }
 
 description = "The common module for various Jet modules."
